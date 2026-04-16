@@ -1,0 +1,36 @@
+name = "blendersplat-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static UI served from this Worker (built by apps/web).
+[assets]
+directory = "../web/dist"
+not_found_handling = "single-page-application"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blendersplat"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "../../migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "blendersplat"
+
+[[queues.producers]]
+binding = "JOBS_QUEUE"
+queue = "blendersplat-jobs"
+
+[vars]
+PUBLIC_APP_NAME = "BlenderSplat"
+R2_PUBLIC_ENDPOINT = ""  # e.g. https://<accountid>.r2.cloudflarestorage.com
+
+# Required secrets (set via `wrangler secret put`):
+#   APP_PASSWORD         — the single shared password
+#   SESSION_SECRET       — random 32+ byte string for signing cookies
+#   R2_ACCESS_KEY_ID     — R2 S3-compatible access key
+#   R2_SECRET_ACCESS_KEY — R2 S3-compatible secret
+#   R2_BUCKET_NAME       — R2 bucket name (also used by Modal)
+#   R2_ACCOUNT_ID        — Cloudflare account id (for S3 endpoint hostname)

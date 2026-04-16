@@ -1,0 +1,23 @@
+node_modules
+.wrangler
+.dev.vars
+.env
+.env.local
+dist
+build
+*.log
+.DS_Store
+.vscode
+.idea
+coverage
+
+# Python / Modal
+__pycache__
+*.pyc
+.venv
+venv
+.modal.toml
+
+# Local uploads / fixtures
+/tmp
+/local-data

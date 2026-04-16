@@ -1,0 +1,27 @@
+{
+  "name": "blendersplat",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hosted 3D Gaussian Splatting for VFX. Cloudflare frontend/backend, Modal GPU compute.",
+  "workspaces": [
+    "apps/*",
+    "workers/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "pnpm --filter @blendersplat/web dev",
+    "dev:api": "pnpm --filter @blendersplat/api dev",
+    "build": "pnpm --filter @blendersplat/shared build && pnpm --filter @blendersplat/web build && pnpm --filter @blendersplat/api build",
+    "deploy:api": "pnpm --filter @blendersplat/api deploy",
+    "deploy:dispatcher": "pnpm --filter @blendersplat/dispatcher deploy",
+    "deploy:modal": "cd modal && modal deploy pipeline.py",
+    "migrate:local": "wrangler d1 migrations apply blendersplat --local",
+    "migrate:remote": "wrangler d1 migrations apply blendersplat --remote",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "wrangler": "^3.90.0"
+  }
+}

@@ -1,0 +1,33 @@
+name = "blendersplat-dispatcher"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blendersplat"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "../../migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "blendersplat"
+
+[[queues.consumers]]
+queue = "blendersplat-jobs"
+max_batch_size = 1
+max_batch_timeout = 5
+max_retries = 3
+dead_letter_queue = "blendersplat-jobs-dlq"
+
+[triggers]
+crons = ["* * * * *"]  # every minute — poll Modal for in-flight jobs
+
+# Required secrets:
+#   MODAL_TOKEN_ID          — from `modal token new`
+#   MODAL_TOKEN_SECRET
+#   MODAL_APP_NAME          — e.g. "blendersplat"
+#   MODAL_FUNCTION_NAME     — e.g. "run_job"
+#   MODAL_WORKSPACE         — Modal workspace slug
+#   R2_ACCOUNT_ID
+#   R2_BUCKET_NAME
