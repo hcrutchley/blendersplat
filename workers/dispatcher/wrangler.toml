@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "blendersplat"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "14dfcfe8-6777-40fd-96b1-df0ea7274e9a"
 migrations_dir = "../../migrations"
 
 [[r2_buckets]]
